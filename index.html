@@ -1,9 +1,196 @@
-<!DOCTYPE html>
-<html lang="de">
-  <head>
-  <meta charset="UTF-8">
-    <title>www.isqd.org</title>
-  </head>
-  <body>
-    <p>www.isqd.de</p>
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04060c">
+<title>ISQD research group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #ffffff;
+    --text: #e6ebf5;
+    --muted: #e2e8f4;
+    --rule: rgba(255,255,255,0.16);
+    --glow: #1e4aaa;
+    --bg: linear-gradient(90deg, #020306 2%, #08101f 47%, var(--glow) 100%);
+    --serif: "PT Serif", Georgia, serif;
+    --mono: "PT Mono", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: #04060c; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--serif);
+    background-image: var(--bg); background-attachment: fixed;
+  }
+  a { color: var(--ink); text-underline-offset: 3px; }
+  a:hover { color: #bcd3ff; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding-left: 46px; padding-right: 46px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 16px; z-index: 10; background: #fff; color: #000; padding: 8px 12px; }
+
+  header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--rule);
+    background-image: var(--bg); background-attachment: fixed; }
+  header .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center;
+    justify-content: space-between; padding-top: 22px; padding-bottom: 22px; }
+  .brand { font-weight: 700; font-size: 21px; letter-spacing: -0.2px; text-decoration: none; }
+  nav.main { display: flex; flex-wrap: wrap; gap: 12px 36px; font-family: var(--mono); font-size: 16px; }
+  nav.main a { text-decoration: none; }
+  nav.main a:hover { text-decoration: underline; text-underline-offset: 4px; color: var(--ink); }
+
+  .hero { min-height: calc(100vh - 160px); display: flex; flex-wrap: wrap; align-items: center;
+    gap: 24px 40px; padding: 72px 0 40px; }
+  .hero h1 { flex: 1 1 440px; margin: 0; font-weight: 400; }
+  .hero .title { display: block; font-weight: 700; font-size: clamp(44px, 5.6vw, 72px);
+    line-height: 0.98; letter-spacing: -2px; }
+  .hero .subtitle { display: block; margin-top: 30px; font-weight: 700;
+    font-size: clamp(32px, 3.9vw, 50px); line-height: 1.05; letter-spacing: -0.5px; }
+  .hero figure { flex: 1 1 420px; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+  .corner { position: relative; width: 100%; max-width: 560px; }
+  .corner img { width: 100%; height: auto; display: block; }
+  /* hairlines from the bottom-right corner, fading out to the left and upward */
+  .corner::before, .corner::after { content: ""; position: absolute; pointer-events: none; }
+  .corner::before { left: 0; right: 0; bottom: 0; height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 100%); }
+  .corner::after { top: 0; bottom: 0; right: 0; width: 1px;
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 100%); }
+  .source { font-family: var(--mono); font-size: 14px; color: var(--muted); text-decoration: none; }
+  .source:hover { text-decoration: underline; color: var(--ink); }
+
+  .scrollrow { display: flex; align-items: center; gap: 24px; padding-bottom: 32px; }
+  .scrollrow .line { flex: 1; height: 1px; background: rgba(255,255,255,0.28); }
+  .scrollbtn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.45);
+    display: flex; align-items: center; justify-content: center; transition: background .2s; }
+  .scrollbtn:hover { background: rgba(255,255,255,0.08); color: var(--ink); }
+
+  .intro { padding-top: 72px; padding-bottom: 80px; }
+  .intro .copy { max-width: 760px; display: flex; flex-direction: column; gap: 18px; }
+  p.body { margin: 0; font-size: 19px; line-height: 1.6; color: var(--text); }
+
+  section.ruled { border-top: 1px solid var(--rule); }
+  .projects { display: flex; flex-wrap: wrap; }
+  .projects article { flex: 1 1 420px; display: flex; flex-direction: column; gap: 22px;
+    align-items: flex-start; padding-top: 80px; padding-bottom: 88px; }
+  .projects article:first-child { padding-right: 48px; }
+  .projects article + article { padding-left: 48px; border-left: 1px solid var(--rule); }
+  .eyebrow { display: block; margin: 0 0 6px; font-size: 20px; font-weight: 400; }
+  .hero .eyebrow { margin-bottom: 18px; }
+  .hero .eyebrow.after { margin: 18px 0 0; }
+  h2 { margin: 0; font-size: 46px; line-height: 1.05; letter-spacing: -1px; }
+
+  .pill { font-family: var(--mono); font-size: 15px; text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 13px 22px;
+    transition: background .2s, border-color .2s; }
+  .pill:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); color: var(--ink); }
+
+  .methods { display: flex; flex-wrap: wrap; gap: 32px 48px; padding-top: 96px; padding-bottom: 104px; }
+  .methods .head { flex: 1 1 320px; }
+  .methods .head p { margin: 8px 0 0; font-family: var(--mono); font-size: 19px; }
+  .methods .text { flex: 2 1 520px; display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+
+  footer { border-top: 1px solid var(--rule); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between;
+    padding-top: 40px; padding-bottom: 40px; font-family: var(--mono); font-size: 15px; color: var(--muted); }
+  footer nav { display: flex; gap: 28px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .projects article:first-child { padding-right: 0; }
+    .projects article + article { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding-left: 22px; padding-right: 22px; }
+    .hero { min-height: 0; padding-top: 48px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">ISQD</a>
+    <nav class="main" aria-label="Main">
+      <a href="#securadapt">SECURADAPT</a>
+      <a href="#derisk">DERISK</a>
+      <a href="#team">Team</a>
+      <a href="#practice">Research workflows</a>
+      <a href="#partners">Partners</a>
+      <a href="#data">Data</a>
+      <a href="#past-projects">Past projects</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap">
+    <div class="hero">
+      <h1>
+        <span class="title">Impacts x Imperfections.</span>
+        <span class="eyebrow after">Homepage of the ISQD research group</span>
+      </h1>
+    </div>
+    <div class="scrollrow">
+      <div class="line"></div>
+      <a class="scrollbtn" href="#content" aria-label="Scroll to introduction">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section id="content" class="wrap intro">
+    <div class="copy">
+      <p class="body">Welcome to the page of the ISQD research group. Our group studies how imperfections of the financial system affect economic resilience to natural hazards and price shocks, and what can be done. Our work covers firms, households, and public finances, and we cooperate with financial and industry partners to turn our research into public, reproducible data products. Working this closely with partners outside academia confronts us with questions about research itself: what makes it reproducible, how it should be communicated, and how it shapes regulation and the markets it studies. Our agenda therefore also includes research on research workflows and evidence-based policymaking.</p>
+    </div>
+  </section>
+
+  <section class="ruled">
+    <div class="wrap projects">
+      <article id="securadapt">
+        <div>
+          <p class="eyebrow">Current project</p>
+          <h2>SECURADAPT.</h2>
+        </div>
+        <p class="body">SECURADAPT studies parametric insurance as a way to transfer climate risk without weakening incentives to adapt. Because payouts depend on an index rather than on actual losses, insured firms still reap the full benefit of real investments that reduce their exposure. Two obstacles stand in the way: suitable indices are scarce, and uptake is low. The project tackles both by combining expertise in financial economics, climate science, and behavioral science. It builds on results from CONFILIENCE, a previous cooperation between HU Berlin and the German Weather Service (DWD) on the vulnerability of German industries to weather risks. In SECURADAPT, the focus is on heat and drought in agriculture and inland shipping.</p>
+        <a class="pill" href="#securadapt">Learn more about SECURADAPT</a>
+      </article>
+      <article id="derisk">
+        <div>
+          <p class="eyebrow">Current project</p>
+          <h2>DERISK.</h2>
+        </div>
+        <p class="body">DERISK studies how better risk management can make district heating more attractive to households and landlords. Suppliers of district heat pass on changes in their costs through price adjustment clauses, and these clauses expose customers to very different levels of risk: in our data, prices in the most volatile quarter of contracts fluctuate three times as much as in the least volatile quarter. The project examines whether more stable prices would increase demand for district heating, and how suppliers could achieve this stability by pooling risks among themselves or transferring them to financial markets. It combines expertise in financial economics and in climate and energy economics with practical knowledge of the housing market.</p>
+        <a class="pill" href="#derisk">Learn more about DERISK</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="practice" class="ruled">
+    <div class="wrap methods">
+      <div class="head">
+        <h2>Research workflows</h2>
+      </div>
+      <div class="text">
+        <p class="body">Debates about replication have raised the bar for transparency and reproducibility in economics and finance. Generative AI is transforming how research is conducted and communicated. We address these developments by developing and adopting research workflows designed to safeguard scientific integrity.</p>
+        <p class="body">These considerations are particularly relevant given the role of evidence in informing policy decisions. We explore this connection through CIFAI (Civic Financial Analysis with AI), an initiative supported by members of our group, in which students and faculty use publicly available information to assess financial questions of public interest in collaboration with AI and publish their findings for public scrutiny.</p>
+        <a class="pill" href="https://www.cifai.org">Visit CIFAI</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="team">
+  <div class="wrap">
+    <span>ISQD · [Institution]</span>
+    <nav aria-label="Legal">
+      <a href="#">Legal notice</a>
+      <a href="#">Privacy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
